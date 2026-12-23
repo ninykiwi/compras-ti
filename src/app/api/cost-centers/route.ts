@@ -1,6 +1,4 @@
-import { NextResponse } from 'next/server';
+import { ok, route } from '@/lib/http';
 import { listCostCenters } from '@/services/cost-centers';
 
-export function GET() {
-  return NextResponse.json({ data: listCostCenters() });
-}
+export const GET = route(() => ok(listCostCenters()));

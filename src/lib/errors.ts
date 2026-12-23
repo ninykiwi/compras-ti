@@ -11,6 +11,7 @@ export class AppError extends Error {
 
 // Cada erro de negócio é definido só aqui. Uso: throw errors.requestNotFound()
 export const errors = {
+  validation: (message: string) => new AppError('VALIDATION_ERROR', message, 400),
   notRequester: () => new AppError('NOT_REQUESTER', 'Só quem criou a solicitação pode fazer isso.', 403),
   roleNotAllowed: () => new AppError('ROLE_NOT_ALLOWED', 'Seu papel não decide esta faixa de valor.', 403),
   selfApproval: () => new AppError('SELF_APPROVAL', 'Você não pode decidir a própria solicitação.', 403),
