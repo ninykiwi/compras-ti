@@ -22,10 +22,10 @@ export default async function RequestsPage({ searchParams }: PageProps<'/request
 
   return (
     <>
-      <h1 className='text-2xl font-semibold'>Solicitações</h1>
+      <h1 className='page-title'>Solicitações</h1>
       <RequestForm centers={centers} />
-      <Form key={`${status}-${costCenterId}`} action='/requests' className='flex flex-wrap items-end gap-2'>
-        <label className='grid gap-1 text-sm'>
+      <Form key={`${status}-${costCenterId}`} action='/requests' className='flex flex-wrap items-end gap-3 pt-4'>
+        <label className='label'>
           Status
           <select name='status' defaultValue={status ?? ''} className='field'>
             <option value=''>Todos</option>
@@ -36,7 +36,7 @@ export default async function RequestsPage({ searchParams }: PageProps<'/request
             ))}
           </select>
         </label>
-        <label className='grid gap-1 text-sm'>
+        <label className='label'>
           Centro de custo
           <select name='costCenterId' defaultValue={costCenterId ?? ''} className='field'>
             <option value=''>Todos</option>
@@ -50,9 +50,9 @@ export default async function RequestsPage({ searchParams }: PageProps<'/request
         <button className='button'>Filtrar</button>
       </Form>
       {requests.length === 0 ? (
-        <p className='text-sm'>Nenhuma solicitação encontrada.</p>
+        <p className='panel px-4 py-10 text-center text-sm text-muted'>Nenhuma solicitação encontrada.</p>
       ) : (
-        <div className='overflow-x-auto'>
+        <div className='panel overflow-x-auto'>
           <table className='table'>
             <thead>
               <tr>
@@ -67,7 +67,7 @@ export default async function RequestsPage({ searchParams }: PageProps<'/request
               {requests.map((request) => (
                 <tr key={request.id}>
                   <td>
-                    <Link className='underline' href={`/requests/${request.id}`}>
+                    <Link className='link' href={`/requests/${request.id}`}>
                       {request.title}
                     </Link>
                   </td>

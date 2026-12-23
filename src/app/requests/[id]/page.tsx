@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { RequestActions } from '@/components/request-actions';
 import { StatusBadge } from '@/components/status-badge';
@@ -33,19 +34,22 @@ export default async function RequestPage({ params }: PageProps<'/requests/[id]'
 
   return (
     <>
+      <Link className='link block w-fit text-sm' href='/requests'>
+        Ver todas as solicitações
+      </Link>
       <div className='flex flex-wrap items-center gap-3'>
-        <h1 className='text-2xl font-semibold'>{request.title}</h1>
+        <h1 className='page-title min-w-0 break-words'>{request.title}</h1>
         <StatusBadge status={request.status} />
       </div>
-      <dl className='grid gap-4 text-sm sm:grid-cols-3'>
+      <dl className='panel grid gap-x-6 gap-y-5 p-4 text-sm sm:grid-cols-3 sm:p-6'>
         {details.map(([label, value]) => (
           <div key={label}>
-            <dt className='opacity-70'>{label}</dt>
-            <dd className='break-words'>{value}</dd>
+            <dt className='text-muted'>{label}</dt>
+            <dd className='mt-1 font-medium break-words'>{value}</dd>
           </div>
         ))}
       </dl>
-      <div className='overflow-x-auto'>
+      <div className='panel overflow-x-auto'>
         <table className='table'>
           <thead>
             <tr>

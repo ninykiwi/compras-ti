@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import { NavLinks } from "@/components/nav-links";
 import { UserSelect } from "@/components/user-select";
 import "./globals.css";
 
@@ -26,19 +26,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <header className="border-b border-foreground/15">
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-            <strong>Compras de TI</strong>
-            <nav className="flex gap-4 text-sm">
-              <Link className="hover:underline" href="/">Orçamento</Link>
-              <Link className="hover:underline" href="/requests">Solicitações</Link>
-            </nav>
+        <header className="border-b border-line bg-panel">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+            <strong className="font-semibold tracking-tight">Compras de TI</strong>
+            <NavLinks />
             <div className="sm:ml-auto">
               <UserSelect />
             </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:py-10">{children}</main>
       </body>
     </html>
   );

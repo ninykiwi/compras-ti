@@ -12,9 +12,9 @@ export function UserSelect() {
     () => '',
   );
   return (
-    <label className='flex items-center gap-2 text-sm whitespace-nowrap'>
+    <label className='flex items-center gap-2 text-sm whitespace-nowrap text-muted'>
       Usuário atual
-      <select className='field' value={current} disabled={!current} onChange={(e) => saveUser(e.target.value)}>
+      <select className='field text-foreground' value={current} disabled={!current} onChange={(e) => saveUser(e.target.value)}>
         {!current && <option value=''>Carregando…</option>}
         {USERS.map((user) => (
           <option key={user.name} value={serialize(user)}>

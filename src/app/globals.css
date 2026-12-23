@@ -1,48 +1,119 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
+  --background: oklch(0.975 0.004 220);
+  --panel: oklch(1 0 0);
+  --foreground: oklch(0.24 0.02 235);
+  --muted: oklch(0.48 0.02 235);
+  --line: oklch(0.9 0.008 225);
+  --control: oklch(0.64 0.02 230);
+  --accent: oklch(0.45 0.085 225);
+  --accent-hover: oklch(0.38 0.08 225);
+  --on-accent: oklch(0.99 0.004 220);
+  --danger: oklch(0.49 0.17 27);
+  --success: oklch(0.44 0.1 155);
+  --warning: oklch(0.47 0.095 70);
+  --info: oklch(0.46 0.12 265);
+  --reserved: oklch(0.72 0.13 75);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --background: oklch(0.19 0.014 235);
+    --panel: oklch(0.235 0.016 235);
+    --foreground: oklch(0.94 0.008 220);
+    --muted: oklch(0.73 0.018 225);
+    --line: oklch(0.33 0.018 235);
+    --control: oklch(0.55 0.02 230);
+    --accent: oklch(0.78 0.095 215);
+    --accent-hover: oklch(0.85 0.08 215);
+    --on-accent: oklch(0.2 0.03 230);
+    --danger: oklch(0.76 0.13 25);
+    --success: oklch(0.8 0.12 155);
+    --warning: oklch(0.83 0.11 80);
+    --info: oklch(0.78 0.1 265);
+    --reserved: oklch(0.8 0.13 80);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-reserved: var(--reserved);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
 }
 
 @layer components {
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-balance;
+  }
+  .panel {
+    @apply rounded-lg border border-line bg-panel;
+  }
+  .label {
+    @apply grid gap-1.5 text-sm font-medium;
+  }
   .field {
-    @apply w-full rounded border border-foreground/25 bg-background px-2 py-1.5 text-sm;
+    @apply h-10 w-full rounded-md border border-control bg-panel px-3 text-sm font-normal transition-colors placeholder:text-muted hover:border-foreground disabled:opacity-60;
+  }
+  .button,
+  .button-primary,
+  .button-danger {
+    @apply inline-flex h-10 cursor-pointer items-center justify-center rounded-md border px-4 text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
   .button {
-    @apply cursor-pointer rounded border border-foreground/25 px-3 py-1.5 text-sm hover:bg-foreground/5 disabled:cursor-default disabled:opacity-40;
+    @apply border-control bg-panel enabled:hover:border-foreground enabled:hover:bg-background;
   }
   .button-primary {
-    @apply cursor-pointer rounded border border-foreground bg-foreground px-3 py-1.5 text-sm text-background hover:opacity-85 disabled:cursor-default disabled:opacity-40;
+    @apply border-transparent bg-accent text-on-accent enabled:hover:bg-accent-hover;
+  }
+  .button-danger {
+    @apply border-danger/50 bg-panel text-danger enabled:hover:border-danger enabled:hover:bg-danger/10;
+  }
+  .link {
+    @apply font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
   }
   .table {
     @apply w-full text-sm;
   }
   .table th {
-    @apply border-b border-foreground/25 px-3 py-2 text-left font-medium;
+    @apply border-b border-line px-4 py-3 text-left font-medium whitespace-nowrap text-muted;
   }
   .table td {
-    @apply border-b border-foreground/10 px-3 py-2;
+    @apply border-b border-line px-4 py-3.5;
+  }
+  .table tbody:last-child tr:last-child td,
+  .table tfoot tr:last-child td {
+    @apply border-b-0;
+  }
+  .table tbody tr {
+    @apply transition-colors hover:bg-background;
   }
   .table .number {
     @apply text-right whitespace-nowrap tabular-nums;

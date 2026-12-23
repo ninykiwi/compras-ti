@@ -24,32 +24,32 @@ export function RequestActions({ id, status }: { id: string; status: PurchaseReq
   }
 
   return (
-    <section className='space-y-3'>
+    <section className='panel space-y-4 p-4 empty:hidden sm:p-6'>
       {status === 'DRAFT' && (
         <button className='button-primary' disabled={busy} onClick={() => run('submit')}>
           Enviar para aprovação
         </button>
       )}
       {status === 'PENDING' && (
-        <div className='flex flex-wrap items-end gap-2'>
+        <div className='flex flex-wrap items-end gap-3'>
           <button className='button-primary' disabled={busy} onClick={() => run('approve')}>
             Aprovar
           </button>
-          <label className='ml-auto grid gap-1 text-sm'>
+          <label className='label w-full sm:ml-auto sm:w-72'>
             Motivo da rejeição
             <input className='field' value={reason} onChange={(e) => setReason(e.target.value)} />
           </label>
-          <button className='button' disabled={busy} onClick={() => run('reject', { reason })}>
+          <button className='button-danger' disabled={busy} onClick={() => run('reject', { reason })}>
             Rejeitar
           </button>
         </div>
       )}
       {status === 'APPROVED' && (
-        <div className='flex gap-2'>
+        <div className='flex flex-wrap gap-3'>
           <button className='button-primary' disabled={busy} onClick={() => run('purchase')}>
             Marcar como comprada
           </button>
-          <button className='button' disabled={busy} onClick={() => run('cancel')}>
+          <button className='button-danger' disabled={busy} onClick={() => run('cancel')}>
             Cancelar solicitação
           </button>
         </div>
