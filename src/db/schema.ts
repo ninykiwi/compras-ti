@@ -86,7 +86,7 @@ export const requestItems = sqliteTable(
 );
 
 // Somente inserção. O saldo é sempre calculado daqui, nunca armazenado:
-// reservado = RESERVE - RELEASE - SPEND; disponível = budget_cents - RESERVE + RELEASE.
+// reservado = RESERVE - RELEASE - SPEND; gasto = SPEND; disponível = budget_cents - reservado - gasto.
 export const budgetEntries = sqliteTable(
   'budget_entries',
   {
@@ -113,5 +113,31 @@ export const budgetEntries = sqliteTable(
       .where(sql`${t.type} IN ('RELEASE', 'SPEND')`),
     check('budget_entries_type_check', sql`${t.type} IN ('RESERVE', 'RELEASE', 'SPEND')`),
     check('budget_entries_amount_cents_check', sql`${t.amountCents} > 0`),
+  ],
+);
+
+// Histórico somente de inserção: um evento por transição, gravado na mesma transação dela.
+export const auditEvents = sqliteTable(
+  'audit_events',
+  {
+    id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+    requestId: text('request_id')
+      .notNull()
+      .references(() => purchaseRequests.id, { onDelete: 'cascade' }),
+    type: text('type', {
+      enum: ['CREATED', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CANCELLED', 'PURCHASED'],
+    }).notNull(),
+    actor: text('actor').notNull(),
+    payload: text('payload', { mode: 'json' }).$type<Record<string, unknown>>().notNull(),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' })
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [
+    index('audit_events_request_id_idx').on(t.requestId),
+    check(
+      'audit_events_type_check',
+      sql`${t.type} IN ('CREATED', 'SUBMITTED', 'APPROVED', 'REJECTED', 'CANCELLED', 'PURCHASED')`,
+    ),
   ],
 );
