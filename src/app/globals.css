@@ -24,3 +24,27 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer components {
+  .field {
+    @apply w-full rounded border border-foreground/25 bg-background px-2 py-1.5 text-sm;
+  }
+  .button {
+    @apply cursor-pointer rounded border border-foreground/25 px-3 py-1.5 text-sm hover:bg-foreground/5 disabled:cursor-default disabled:opacity-40;
+  }
+  .button-primary {
+    @apply cursor-pointer rounded border border-foreground bg-foreground px-3 py-1.5 text-sm text-background hover:opacity-85 disabled:cursor-default disabled:opacity-40;
+  }
+  .table {
+    @apply w-full text-sm;
+  }
+  .table th {
+    @apply border-b border-foreground/25 px-3 py-2 text-left font-medium;
+  }
+  .table td {
+    @apply border-b border-foreground/10 px-3 py-2;
+  }
+  .table .number {
+    @apply text-right whitespace-nowrap tabular-nums;
+  }
+}
