@@ -1,12 +1,31 @@
-import Database from 'better-sqlite3';
-import { drizzle } from 'drizzle-orm/better-sqlite3';
-import * as schema from './schema';
+import { db } from './client';
+import { approvalRules, budgetEntries, costCenters, purchaseRequests, requestItems } from './schema';
 
-const g = globalThis as unknown as { sqlite?: Database.Database };
-const sqlite = g.sqlite ?? new Database(process.env.DATABASE_FILE ?? 'sqlite.db');
-if (process.env.NODE_ENV !== 'production') g.sqlite = sqlite;
+// Recria os dados iniciais do zero: apaga tudo, filhos antes dos pais (foreign keys).
+db.transaction(
+  (tx) => {
+    tx.delete(budgetEntries).run();
+    tx.delete(requestItems).run();
+    tx.delete(purchaseRequests).run();
+    tx.delete(approvalRules).run();
+    tx.delete(costCenters).run();
 
-sqlite.pragma('journal_mode = WAL');
-sqlite.pragma('foreign_keys = ON');
+    tx.insert(costCenters)
+      .values([
+        { name: 'Suporte de TI', budgetCents: 5_000_000 },
+        { name: 'Infraestrutura', budgetCents: 12_000_000 },
+        { name: 'Desenvolvimento', budgetCents: 8_000_000 },
+      ])
+      .run();
 
-export const db = drizzle({ client: sqlite, schema });
+    tx.insert(approvalRules)
+      .values([
+        { minCents: 0, maxCents: 200_000, requiredRole: 'MANAGER' },
+        { minCents: 200_001, maxCents: null, requiredRole: 'DIRECTOR' },
+      ])
+      .run();
+  },
+  { behavior: 'immediate' },
+);
+
+console.log('seed ok');

@@ -1,0 +1,454 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "9131dc36-354f-4e4a-a807-298d202930cf",
+  "prevId": "7303a997-a44d-41ef-b8c7-5a4194d3e88e",
+  "tables": {
+    "approval_rules": {
+      "name": "approval_rules",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "min_cents": {
+          "name": "min_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "max_cents": {
+          "name": "max_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "required_role": {
+          "name": "required_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "approval_rules_min_cents_unique": {
+          "name": "approval_rules_min_cents_unique",
+          "columns": [
+            "min_cents"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "approval_rules_min_cents_check": {
+          "name": "approval_rules_min_cents_check",
+          "value": "\"approval_rules\".\"min_cents\" >= 0"
+        },
+        "approval_rules_max_cents_check": {
+          "name": "approval_rules_max_cents_check",
+          "value": "\"approval_rules\".\"max_cents\" IS NULL OR \"approval_rules\".\"max_cents\" >= \"approval_rules\".\"min_cents\""
+        },
+        "approval_rules_required_role_check": {
+          "name": "approval_rules_required_role_check",
+          "value": "\"approval_rules\".\"required_role\" IN ('MANAGER', 'DIRECTOR')"
+        }
+      }
+    },
+    "budget_entries": {
+      "name": "budget_entries",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "cost_center_id": {
+          "name": "cost_center_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "budget_entries_cost_center_id_idx": {
+          "name": "budget_entries_cost_center_id_idx",
+          "columns": [
+            "cost_center_id"
+          ],
+          "isUnique": false
+        },
+        "budget_entries_request_type_unique": {
+          "name": "budget_entries_request_type_unique",
+          "columns": [
+            "request_id",
+            "type"
+          ],
+          "isUnique": true
+        },
+        "budget_entries_request_settlement_unique": {
+          "name": "budget_entries_request_settlement_unique",
+          "columns": [
+            "request_id"
+          ],
+          "isUnique": true,
+          "where": "\"budget_entries\".\"type\" IN ('RELEASE', 'SPEND')"
+        }
+      },
+      "foreignKeys": {
+        "budget_entries_cost_center_id_cost_centers_id_fk": {
+          "name": "budget_entries_cost_center_id_cost_centers_id_fk",
+          "tableFrom": "budget_entries",
+          "tableTo": "cost_centers",
+          "columnsFrom": [
+            "cost_center_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "budget_entries_request_id_purchase_requests_id_fk": {
+          "name": "budget_entries_request_id_purchase_requests_id_fk",
+          "tableFrom": "budget_entries",
+          "tableTo": "purchase_requests",
+          "columnsFrom": [
+            "request_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "budget_entries_type_check": {
+          "name": "budget_entries_type_check",
+          "value": "\"budget_entries\".\"type\" IN ('RESERVE', 'RELEASE', 'SPEND')"
+        },
+        "budget_entries_amount_cents_check": {
+          "name": "budget_entries_amount_cents_check",
+          "value": "\"budget_entries\".\"amount_cents\" > 0"
+        }
+      }
+    },
+    "cost_centers": {
+      "name": "cost_centers",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "budget_cents": {
+          "name": "budget_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "cost_centers_name_unique": {
+          "name": "cost_centers_name_unique",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "cost_centers_budget_cents_check": {
+          "name": "cost_centers_budget_cents_check",
+          "value": "\"cost_centers\".\"budget_cents\" >= 0"
+        }
+      }
+    },
+    "purchase_requests": {
+      "name": "purchase_requests",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "cost_center_id": {
+          "name": "cost_center_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "requester_name": {
+          "name": "requester_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'DRAFT'"
+        },
+        "total_cents": {
+          "name": "total_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "required_role": {
+          "name": "required_role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "submitted_at": {
+          "name": "submitted_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "decided_by": {
+          "name": "decided_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "decided_at": {
+          "name": "decided_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "rejection_reason": {
+          "name": "rejection_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "purchase_requests_status_cost_center_idx": {
+          "name": "purchase_requests_status_cost_center_idx",
+          "columns": [
+            "status",
+            "cost_center_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "purchase_requests_cost_center_id_cost_centers_id_fk": {
+          "name": "purchase_requests_cost_center_id_cost_centers_id_fk",
+          "tableFrom": "purchase_requests",
+          "tableTo": "cost_centers",
+          "columnsFrom": [
+            "cost_center_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "purchase_requests_status_check": {
+          "name": "purchase_requests_status_check",
+          "value": "\"purchase_requests\".\"status\" IN ('DRAFT', 'PENDING', 'APPROVED', 'REJECTED', 'CANCELLED', 'PURCHASED')"
+        },
+        "purchase_requests_total_cents_check": {
+          "name": "purchase_requests_total_cents_check",
+          "value": "\"purchase_requests\".\"total_cents\" > 0"
+        },
+        "purchase_requests_required_role_check": {
+          "name": "purchase_requests_required_role_check",
+          "value": "\"purchase_requests\".\"required_role\" IN ('MANAGER', 'DIRECTOR')"
+        }
+      }
+    },
+    "request_items": {
+      "name": "request_items",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "unit_price_cents": {
+          "name": "unit_price_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "request_items_request_id_idx": {
+          "name": "request_items_request_id_idx",
+          "columns": [
+            "request_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "request_items_request_id_purchase_requests_id_fk": {
+          "name": "request_items_request_id_purchase_requests_id_fk",
+          "tableFrom": "request_items",
+          "tableTo": "purchase_requests",
+          "columnsFrom": [
+            "request_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "request_items_quantity_check": {
+          "name": "request_items_quantity_check",
+          "value": "\"request_items\".\"quantity\" > 0"
+        },
+        "request_items_unit_price_cents_check": {
+          "name": "request_items_unit_price_cents_check",
+          "value": "\"request_items\".\"unit_price_cents\" > 0"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
